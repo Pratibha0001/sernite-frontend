@@ -5,6 +5,7 @@ import {Page,Cards,CTA,Form} from './ui'
 import {list,save,get} from './api'
 import {extra} from './data'
 import Manage from './Manage'
+import Home from './Home'
 const svc=services.map(s=>[s.title,s.problem,'/services/'+s.slug])
 const P=()=>get('projects',projects),B=()=>get('posts',posts)
 const proj=()=>P().map(p=>[p.title,`${p.cat}. ${p.text} Built with ${p.tech}.`,'/projects/'+p.slug])
@@ -15,16 +16,6 @@ const T=seedQ.map(([title,text])=>({title,text}))
 const quotes=()=>get('testimonials',T).map(x=>[x.title,x.text])
 const J=[{title:'React developer',text:'Build interfaces. Needs React and JavaScript.'},{title:'Node.js developer',text:'Build APIs. Needs Express and MongoDB.'}]
 const H=({t,children})=><section><h2>{t}</h2>{children}</section>
-
-const Home=()=><><header className="band hero split"><div><h1>Software that fits the way your business works</h1><p>Sernite builds web, mobile and cloud solutions for startups, enterprises and growing businesses.</p><CTA/></div><img src="/hero.svg" alt="Illustration of a business dashboard"/></header><main>
-<H t="About Sernite"><p>Sernite is a technology services company that helps startups, enterprises and growing businesses plan, build and support digital products.</p><Link to="/about">Read about us</Link></H>
-<H t="Our services"><Cards art items={svc}/></H>
-<H t="Why choose Sernite?"><Cards items={[['One team','Design, development and support together.'],['Clear process','You see progress at every stage.'],['Built to grow','Reusable, maintainable code.']]}/></H>
-<H t="Technology we use"><ul className="chips">{'React,Node.js,Express,MongoDB,AWS,Docker,Kotlin,Swift,Python,Figma'.split(',').map(x=><li key={x}>{x}</li>)}</ul></H>
-<H t="Featured projects"><Cards art items={proj()}/></H><H t="From our portfolio"><p>Browse sample work by category.</p><Link to="/portfolio">View portfolio</Link></H><H t="Industries"><Cards items={industries}/></H>
-<H t="What clients say"><Cards items={quotes()}/></H><H t="Latest from the blog"><Cards art items={blog()}/></H>
-<section className="panel"><h2>Tell us about your project</h2><p>Share your requirements and we will reply with next steps.</p><CTA/>
-<p>Email: hello@sernite.example (placeholder)</p><p><a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>, <a href="https://www.instagram.com" target="_blank" rel="noreferrer">Instagram</a></p></section></main></>
 
 function Service(){const s=services.find(x=>x.slug===useParams().slug);if(!s)return <Missing/>
  return <Page title={s.title} intro={s.problem}><H t="What you get"><Cards items={s.features.map(f=>[f,`${f} planned around your ${s.title.toLowerCase()} goals.`])}/></H>
@@ -57,12 +48,12 @@ function Inquiries(){const [,refresh]=useState(0),[open,setOpen]=useState()
  <button onClick={()=>setOpen(open===r.id?null:r.id)}>View message</button> <select aria-label="Status" value={r.status} onChange={e=>update(r,e.target.value)}><option>New</option><option>In progress</option><option>Closed</option></select>{open===r.id&&<p>{r.message||r.description}</p>}</article>)}</Page>}
 
 const Missing=()=><Page title="Page not found"><Link to="/">Go to home</Link></Page>
-const nav=[['/about','About'],['/services','Services'],['/portfolio','Portfolio'],['/blog','Blog'],['/careers','Careers'],['/contact','Contact'],['/login','Log in']]
+const nav=[['/','Home'],['/about','About'],['/services','Services'],['/portfolio','Portfolio'],['/blog','Blog'],['/careers','Careers'],['/contact','Contact'],['/login','Log in']]
 const more=[...nav,['/industries','Industries'],['/case-studies','Case studies'],['/projects','Projects'],['/team','Team'],['/testimonials','Testimonials'],['/faq','FAQ'],['/quote','Request a quote'],['/register','Register'],['/dashboard','My dashboard'],['/admin','Admin'],['/admin/inquiries','Inquiries']]
 
 export default function App(){const [menu,set]=useState(false),{pathname}=useLocation()
  useEffect(()=>{set(false);window.scrollTo(0,0)},[pathname])
- return <><nav><Link to="/" className="logo">Sernite</Link><button className="burger" aria-expanded={menu} onClick={()=>set(!menu)}>Menu</button><div className={menu?'links open':'links'}>{nav.map(([to,t])=><NavLink key={to} to={to}>{t}</NavLink>)}</div></nav>
+ return <><nav><Link to="/" className="logo">Sernite</Link><button className="burger" aria-expanded={menu} onClick={()=>set(!menu)}>Menu</button><div className={menu?'links open':'links'}>{nav.map(([to,t])=><NavLink key={to} to={to} end={to==='/'}>{t}</NavLink>)}</div></nav>
  <Routes>
  <Route path="/" element={<Home/>}/>
  <Route path="/about" element={<Page title="About Sernite" intro="A technology services company for startups, enterprises and growing businesses."><Cards items={[['Mission','Solve business problems with practical technology.'],['Vision','Be a long-term technology partner.'],['Values','Honesty, quality and ownership.'],['Approach','Understand, design, build, support.']]}/><p><Link to="/services">Services</Link>, <Link to="/portfolio">Portfolio</Link></p><CTA/></Page>}/>
