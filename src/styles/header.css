@@ -1,0 +1,137 @@
+/* =========================
+   SHARED INNER PAGE HEADER
+========================= */
+
+.inner-page-header {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    #0f172a,
+    #132638,
+    #103b40
+  );
+  color: #ffffff;
+  padding: 48px 5% 55px;
+}
+
+.inner-header-container {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  z-index: 1;
+}
+
+/* Breadcrumb */
+
+.inner-page-header nav.inner-breadcrumb {
+  position: static;
+  display: block;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  border: none;
+  padding: 0;
+  margin: 0 0 20px;
+  width: 100%;
+}
+
+.inner-breadcrumb ol {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.inner-breadcrumb li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+.inner-page-header .inner-breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #99f6e4;
+  text-decoration: none;
+}
+
+.inner-page-header .inner-breadcrumb a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.inner-breadcrumb svg {
+  flex-shrink: 0;
+}
+
+/* Heading */
+
+.inner-page-header h1 {
+  color: #ffffff;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+  margin: 0 0 18px;
+  overflow-wrap: anywhere;
+}
+
+.inner-header-intro {
+  max-width: 750px;
+  color: #cbd5e1;
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 0 0 22px;
+}
+
+.inner-header-accent {
+  width: 55px;
+  height: 4px;
+  background: #5eead4;
+  border-radius: 4px;
+}
+
+/* Accessibility */
+
+.inner-breadcrumb a:focus-visible {
+  outline: 3px solid #99f6e4;
+  outline-offset: 5px;
+  border-radius: 3px;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .inner-page-header {
+    padding: 35px 5% 40px;
+  }
+
+  .inner-header-intro {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .inner-page-header {
+    padding: 28px 6% 35px;
+  }
+
+  .inner-breadcrumb li {
+    font-size: 12px;
+  }
+
+  .inner-page-header h1 {
+    font-size: 32px;
+  }
+
+  .inner-header-accent {
+    width: 42px;
+  }
+}

@@ -1,0 +1,226 @@
+/* Sernite Footer */
+
+.site-footer {
+  background: #0f172a;
+  color: #cbd5e1;
+  padding: 55px 5% 0;
+  margin-top: 60px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: 45px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+/* Brand Information */
+
+.site-footer .footer-logo {
+  display: inline-block;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #ffffff;
+  text-decoration: none;
+  margin-bottom: 18px;
+}
+
+.footer-logo span {
+  color: #99f6e4;
+}
+
+.footer-brand p {
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0 0 20px;
+}
+
+.footer-email {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.footer-email svg {
+  color: #99f6e4;
+  flex-shrink: 0;
+}
+
+/* Footer Navigation */
+
+.site-footer .footer-navigation {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.footer-column h2 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 22px;
+}
+
+.footer-column h2::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 2px;
+  background: #5eead4;
+  margin-top: 10px;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-column li {
+  margin-bottom: 12px;
+}
+
+.site-footer .footer-column a {
+  display: inline-block;
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.6;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.site-footer .footer-column a:hover {
+  color: #99f6e4;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Footer Bottom */
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 22px 0;
+  border-top: 1px solid #334155;
+}
+
+.footer-bottom p {
+  color: #94a3b8;
+  font-size: 13px;
+  margin: 0;
+}
+
+.footer-bottom .footer-tagline {
+  color: #99f6e4;
+  font-size: 13px;
+}
+
+/* Keyboard Accessibility */
+
+.site-footer a:focus-visible {
+  outline: 3px solid #99f6e4;
+  outline-offset: 5px;
+  border-radius: 3px;
+}
+
+/* Tablet Responsive */
+
+@media (max-width: 1000px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .footer-brand {
+    max-width: 400px;
+  }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+  .site-footer {
+    padding: 35px 24px 0;
+    margin-top: 35px;
+  }
+
+  .site-footer .footer-navigation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 20px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 340px) {
+  .site-footer .footer-navigation {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer a {
+    transition: none;
+  }
+}
+/* Fix global navigation styling conflict */
+
+.site-footer nav.footer-navigation {
+  position: static;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  backdrop-filter: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  align-items: start;
+  justify-content: normal;
+}
+
+.site-footer .footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  min-width: 0;
+}
+
+.site-footer .footer-column ul {
+  display: block;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.site-footer .footer-column li {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.site-footer .footer-column h2 {
+  color: #ffffff;
+}
+
+.site-footer .footer-column a {
+  color: #cbd5e1;
+}
+
+.site-footer .footer-column a:hover {
+  color: #99f6e4;
+}

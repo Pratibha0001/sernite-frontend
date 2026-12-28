@@ -1,0 +1,384 @@
+/* =========================
+   FAQ PAGE
+========================= */
+
+.faq-page-section {
+  padding: 45px 0 60px;
+}
+
+.faq-page-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.faq-page-eyebrow {
+  display: inline-block;
+  color: #0f766e;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.faq-page-heading h2 {
+  color: #0f172a;
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.3;
+  margin: 0 0 14px;
+}
+
+.faq-page-heading p {
+  color: #475569;
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+
+/* =========================
+   FAQ PAGE LAYOUT
+========================= */
+
+.faq-page-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr)
+                         minmax(0, 1fr);
+  align-items: start;
+  gap: 30px;
+}
+
+.faq-page-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+
+/* =========================
+   FAQ ACCORDION
+========================= */
+
+.faq-page-list .faq-page-item {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.faq-page-item:hover {
+  border-color: #0f766e;
+}
+
+.faq-page-list .faq-page-item[open] {
+  border-color: #0f766e;
+  box-shadow: 0 5px 20px rgba(15, 118, 110, 0.08);
+}
+
+
+/* =========================
+   FAQ QUESTION
+========================= */
+
+.faq-page-item .faq-page-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 48px;
+  padding: 22px 25px;
+  color: #0f172a;
+  background: transparent;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.6;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-page-question > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Remove default accordion marker */
+
+.faq-page-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-page-question::marker {
+  content: '';
+}
+
+.faq-page-item[open] .faq-page-question {
+  color: #0f766e;
+}
+
+
+/* =========================
+   PLUS AND MINUS ICONS
+========================= */
+
+.faq-toggle-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  background: #e6f5f2;
+  color: #0f766e;
+  border-radius: 8px;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.faq-page-item .faq-minus-icon {
+  display: none;
+}
+
+.faq-page-item[open] .faq-plus-icon {
+  display: none;
+}
+
+.faq-page-item[open] .faq-minus-icon {
+  display: block;
+}
+
+.faq-page-item[open] .faq-toggle-icon {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+
+/* =========================
+   FAQ ANSWER
+========================= */
+
+.faq-page-answer {
+  padding: 0 25px 24px;
+}
+
+.faq-page-answer p {
+  padding-top: 18px;
+  margin: 0;
+  border-top: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 15px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================
+   CONTACT PANEL
+========================= */
+
+.faq-contact-panel {
+  min-width: 0;
+  padding: 32px;
+  background: linear-gradient(
+    135deg,
+    #0f172a,
+    #132638,
+    #103b40
+  );
+  border: none;
+  border-radius: 16px;
+}
+
+.faq-contact-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  background: rgba(153, 246, 228, 0.12);
+  color: #99f6e4;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+.faq-contact-panel .faq-page-eyebrow {
+  color: #99f6e4;
+  margin-bottom: 14px;
+}
+
+.faq-contact-panel h2 {
+  color: #ffffff;
+  font-size: clamp(24px, 3vw, 29px);
+  line-height: 1.4;
+  margin: 0 0 16px;
+}
+
+.faq-contact-panel p {
+  color: #cbd5e1;
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0 0 25px;
+}
+
+
+/* =========================
+   CONTACT BUTTONS
+========================= */
+
+.faq-contact-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.faq-contact-panel .faq-contact-primary,
+.faq-contact-panel .faq-contact-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: background 0.25s ease;
+}
+
+.faq-contact-panel .faq-contact-primary {
+  background: #99f6e4;
+  color: #0f172a;
+  border: 1px solid #99f6e4;
+}
+
+.faq-contact-panel .faq-contact-primary:hover {
+  background: #5eead4;
+}
+
+.faq-contact-panel .faq-contact-secondary {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid #cbd5e1;
+}
+
+.faq-contact-panel .faq-contact-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+.faq-page-question:focus-visible {
+  outline: 3px solid #0f766e;
+  outline-offset: 4px;
+}
+
+.faq-contact-panel a:focus-visible {
+  outline: 3px solid #99f6e4;
+  outline-offset: 5px;
+}
+
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+  .faq-page-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .faq-contact-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .faq-contact-actions a {
+    flex: 1;
+    min-width: 180px;
+  }
+
+}
+
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+
+  .faq-page-section {
+    padding: 25px 0 35px;
+  }
+
+  .faq-page-heading {
+    margin-bottom: 25px;
+  }
+
+  .faq-page-list {
+    gap: 15px;
+  }
+
+  .faq-page-item .faq-page-question {
+    padding: 18px;
+    font-size: 15px;
+    gap: 12px;
+  }
+
+  .faq-toggle-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .faq-page-answer {
+    padding: 0 18px 20px;
+  }
+
+  .faq-page-answer p {
+    font-size: 14px;
+  }
+
+  .faq-contact-panel {
+    padding: 28px 24px;
+    border-radius: 14px;
+  }
+
+  .faq-contact-actions {
+    flex-direction: column;
+  }
+
+  .faq-contact-actions a {
+    min-width: 0;
+    width: 100%;
+  }
+
+}
+
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .faq-page-item,
+  .faq-toggle-icon,
+  .faq-contact-actions a {
+    transition: none;
+  }
+
+}

@@ -1,0 +1,183 @@
+/* Colors: navy, white and one teal accent */
+:root {
+  --ink: #0f172a;
+  --blue: #0f766e;
+  --mint: #99f6e4;
+  --bg: #f8fafc;
+  --line: #e2e8f0
+}
+
+p,
+li {
+  color: #475569
+}
+
+.band p,
+.band li,
+footer p {
+  color: #cbd5e1
+}
+
+.band,
+.hero,
+.hero.split {
+  background: var(--ink)
+}
+
+.btn,
+.band a.btn {
+  box-shadow: none
+}
+
+.hero .btn:not(.ghost) {
+  background: var(--mint);
+  color: var(--ink)
+}
+
+.art article::before,
+.art article:nth-child(n)::before {
+  height: 6px;
+  background: var(--blue);
+  margin-bottom: 18px
+}
+
+article,
+figure {
+  box-shadow: 0 1px 2px #0f172a0d
+}
+
+article:hover {
+  border-color: var(--blue)
+}
+
+/* Layout */
+main>section {
+  margin-block: 72px
+}
+
+main>section:first-child {
+  margin-top: 24px
+}
+
+main h2 {
+  font-size: 1.9rem;
+  margin: 0 0 24px;
+  text-align: center
+}
+
+.sub,
+.lead {
+  margin: -8px auto 28px;
+  text-align: center
+}
+
+main>section>p:has(.more) {
+  text-align: center;
+  margin-top: 24px
+}
+
+.chips {
+  justify-content: center
+}
+
+.hero {
+  min-height: 560px
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem)
+}
+
+.panel {
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 40px
+}
+
+form {
+  margin-inline: auto
+}
+
+.legal {
+  text-align: center
+}
+
+/* Left alignment for headings and lists */
+main h2,
+.sub,
+.lead,
+.panel,
+main>section>p:has(.more) {
+  text-align: left
+}
+
+.sub,
+.lead {
+  margin-left: 0;
+  margin-right: 0
+}
+
+.chips {
+  justify-content: flex-start
+}
+
+ul,
+ol {
+  text-align: left
+}
+
+.submenu,
+.submenu a {
+  text-align: left
+}
+
+form {
+  margin-inline: 0
+}
+.tabs button[aria-pressed="true"],
+.tabs button[aria-pressed="true"]:hover {
+  background: var(--blue);
+  color: #fff;
+}
+@media (max-width: 420px) {
+  .btn.ghost,
+  .band a.btn.ghost {
+    margin-left: 0;
+    margin-top: 12px;
+  }
+  .panel {
+    padding: 24px 18px;
+  }
+}
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 65px;
+  box-sizing: border-box;
+}
+
+.password-wrapper .eye {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+  background: transparent;
+  border: none;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 4px;
+  width: auto;
+}
+
+.password-wrapper input::-ms-reveal,
+.password-wrapper input::-ms-clear {
+  display: none;
+}

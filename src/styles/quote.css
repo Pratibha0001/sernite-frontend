@@ -1,0 +1,316 @@
+/* =========================
+   QUOTE PAGE
+========================= */
+
+.quote-page-section {
+  padding: 45px 0 60px;
+}
+
+.quote-page-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.quote-page-eyebrow {
+  display: inline-block;
+  color: #0f766e;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.quote-page-heading h2 {
+  color: #0f172a;
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.3;
+  margin: 0 0 12px;
+}
+
+.quote-page-heading p {
+  color: #475569;
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+
+/* =========================
+   QUOTE GRID
+========================= */
+
+.quote-page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr)
+                         minmax(0, 1.15fr);
+  align-items: stretch;
+  gap: 30px;
+}
+
+
+/* =========================
+   PROJECT INFORMATION
+========================= */
+
+.quote-page-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 40px;
+  background: linear-gradient(
+    135deg,
+    #0f172a,
+    #132638,
+    #103b40
+  );
+  color: #ffffff;
+  border-radius: 18px;
+}
+
+.quote-page-info h2 {
+  color: #ffffff;
+  font-size: clamp(28px, 4vw, 36px);
+  line-height: 1.3;
+  margin: 0 0 18px;
+}
+
+.quote-page-info p {
+  color: #cbd5e1;
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+
+/* =========================
+   PROJECT PROCESS
+========================= */
+
+.quote-page-process {
+  padding: 30px 0;
+  margin: 25px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.quote-page-process h3 {
+  color: #99f6e4;
+  font-size: 20px;
+  margin: 0 0 25px;
+}
+
+.quote-page-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.quote-page-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.quote-step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  background: rgba(153, 246, 228, 0.12);
+  color: #99f6e4;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.quote-page-steps h4 {
+  color: #ffffff;
+  font-size: 17px;
+  margin: 0 0 7px;
+}
+
+.quote-page-steps p {
+  font-size: 14px;
+}
+
+
+/* =========================
+   PRIVACY INFORMATION
+========================= */
+
+.quote-page-privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+}
+
+.quote-page-privacy svg {
+  color: #99f6e4;
+  flex-shrink: 0;
+}
+
+.quote-page-privacy p {
+  font-size: 13px;
+}
+
+
+/* =========================
+   QUOTE FORM
+========================= */
+
+.quote-page-form {
+  min-width: 0;
+  padding: 35px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+}
+
+.quote-page-form h2 {
+  color: #0f172a;
+  font-size: 28px;
+  margin: 0 0 12px;
+}
+
+.quote-page-form > p {
+  color: #475569;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0 0 25px;
+}
+
+
+/* Reset existing global form styling */
+
+.quote-page-form form {
+  width: 100%;
+  max-width: none;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+
+.quote-page-form form label {
+  display: block;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: capitalize;
+  margin-bottom: 18px;
+}
+
+.quote-page-form form input,
+.quote-page-form form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 14px;
+  margin-top: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.quote-page-form form textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.quote-page-form form input:focus,
+.quote-page-form form textarea:focus {
+  border-color: #0f766e;
+  outline: 2px solid #0f766e;
+  outline-offset: 2px;
+}
+
+
+/* Submit Button */
+
+.quote-page-form form .btn {
+  width: 100%;
+  min-height: 48px;
+  background: #0f766e;
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.quote-page-form form .btn:hover {
+  background: #115e59;
+}
+
+.quote-page-form button:focus-visible {
+  outline: 3px solid #0f766e;
+  outline-offset: 4px;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+  .quote-page-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quote-page-info {
+    padding: 35px;
+  }
+}
+
+@media (max-width: 600px) {
+  .quote-page-section {
+    padding: 25px 0 35px;
+  }
+
+  .quote-page-heading {
+    margin-bottom: 25px;
+  }
+
+  .quote-page-grid {
+    gap: 20px;
+  }
+
+  .quote-page-info,
+  .quote-page-form {
+    padding: 24px;
+  }
+
+  .quote-page-info h2,
+  .quote-page-form h2 {
+    font-size: 25px;
+  }
+
+  .quote-page-privacy {
+    padding: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quote-page-form form .btn {
+    transition: none;
+  }
+}

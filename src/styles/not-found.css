@@ -1,0 +1,241 @@
+/* =========================
+   NOT FOUND PAGE
+========================= */
+
+.not-found-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 55px 0 65px;
+  min-width: 0;
+}
+
+.not-found-card {
+  width: 100%;
+  max-width: 850px;
+  padding: 55px 40px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+
+/* =========================
+   ERROR ICON
+========================= */
+
+.not-found-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 20px;
+  background: #e6f5f2;
+  color: #0f766e;
+  border-radius: 50%;
+}
+
+
+/* =========================
+   ERROR CODE
+========================= */
+
+.not-found-card .not-found-code {
+  color: #0f172a;
+  font-size: clamp(85px, 15vw, 150px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -5px;
+  margin: 0 0 20px;
+}
+
+.not-found-code span {
+  color: #0f766e;
+}
+
+
+/* =========================
+   HEADING AND DESCRIPTION
+========================= */
+
+.not-found-card h2 {
+  color: #0f172a;
+  font-size: clamp(25px, 4vw, 34px);
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 18px;
+}
+
+.not-found-card .not-found-description {
+  max-width: 540px;
+  color: #475569;
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 0 auto 30px;
+}
+
+
+/* =========================
+   NAVIGATION BUTTONS
+========================= */
+
+.not-found-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.not-found-card .not-found-primary,
+.not-found-card .not-found-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 13px 24px;
+  border: 1px solid #0f766e;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.not-found-card .not-found-primary {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.not-found-card .not-found-primary:hover {
+  background: #115e59;
+}
+
+.not-found-card .not-found-secondary {
+  background: #ffffff;
+  color: #0f766e;
+}
+
+.not-found-card .not-found-secondary:hover {
+  background: #e6f5f2;
+}
+
+
+/* =========================
+   HELP SECTION
+========================= */
+
+.not-found-help {
+  padding-top: 25px;
+  margin-top: 35px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.not-found-help p {
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.not-found-help a {
+  color: #0f766e;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+.not-found-card a:focus-visible {
+  outline: 3px solid #0f766e;
+  outline-offset: 4px;
+}
+
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+  .not-found-section {
+    padding: 40px 0 50px;
+  }
+
+  .not-found-card {
+    padding: 45px 30px;
+  }
+
+}
+
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+
+  .not-found-section {
+    padding: 25px 0 35px;
+  }
+
+  .not-found-card {
+    padding: 35px 20px;
+    border-radius: 12px;
+  }
+
+  .not-found-icon {
+    width: 70px;
+    height: 70px;
+  }
+
+  .not-found-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .not-found-card .not-found-code {
+    letter-spacing: -3px;
+  }
+
+  .not-found-card .not-found-description {
+    font-size: 14px;
+  }
+
+  .not-found-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .not-found-card .not-found-primary,
+  .not-found-card .not-found-secondary {
+    width: 100%;
+  }
+
+}
+
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .not-found-card a {
+    transition: none;
+  }
+
+}
