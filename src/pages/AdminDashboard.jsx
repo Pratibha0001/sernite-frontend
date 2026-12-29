@@ -23,6 +23,7 @@ import '../styles/admin-dashboard.css'
 export default function AdminDashboard() {
 
   const [, refresh] = useState(0)
+  const [updateError, setUpdateError] = useState('')
 
   const users = list('users')
 
@@ -36,6 +37,8 @@ export default function AdminDashboard() {
   const applications = list('applications')
 
   const update = (r, status) => {
+    try {
+      setUpdateError('')
 
     save(
       r.k,
@@ -47,7 +50,7 @@ export default function AdminDashboard() {
     )
 
     refresh(v => v + 1)
-
+    } catch { setUpdateError('Could not update inquiry. Existing data was retained.') }
   }
 
   const boxes = [
@@ -80,6 +83,7 @@ export default function AdminDashboard() {
     >
 
       <div className="admin-dashboard-page">
+        {updateError && <p role="alert" className="msg bad">{updateError}</p>}
 
 
         {/* Demo Security Notice */}

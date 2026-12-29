@@ -16,21 +16,21 @@ import '../styles/team.css'
 
 const team = [
   {
-    name: 'Team member 1',
+    name: 'Project management',
     role: 'Project Manager',
     description: 'Planning and communication.',
     skills: ['Project planning', 'Communication'],
     icon: ClipboardList
   },
   {
-    name: 'Team member 2',
+    name: 'Engineering',
     role: 'Full Stack Developer',
     description: 'React and Node.js.',
     skills: ['React', 'Node.js'],
     icon: Code2
   },
   {
-    name: 'Team member 3',
+    name: 'Product design',
     role: 'Designer',
     description: 'Research and interfaces.',
     skills: ['Research', 'UI design'],
@@ -58,7 +58,7 @@ export default function Team() {
 
     <Page
       title="Our team"
-      intro="We work openly and review each other’s work. Add approved names and photos."
+      intro="Meet the roles behind our collaborative development process."
     >
 
       {/* Team Members */}
@@ -75,11 +75,11 @@ export default function Team() {
           </span>
 
           <h2 id="team-page-heading">
-            The people behind our work
+            The skills behind our work
           </h2>
 
           <p>
-            Different skills. One shared vision.
+            Illustrative team roles; real profiles will be added after client approval.
           </p>
 
         </div>

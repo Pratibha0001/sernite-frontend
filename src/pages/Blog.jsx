@@ -1,16 +1,10 @@
+import { blogImage } from "../media"
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Search, ArrowRight, BookOpen } from 'lucide-react'
 import { Page } from '../ui'
 import { B } from '../shared'
 import '../styles/blog.css'
-
-const blogImages = {
-  'planning a cloud migration': 'blog-cloud.webp',
-  'designing forms people finish': 'blog-forms.webp',
-  'how to choose between a web app and a mobile app':
-    'blog-web-mobile.webp'
-}
 
 export default function Blog() {
   const [q, set] = useState('')
@@ -89,7 +83,7 @@ export default function Blog() {
             {filteredPosts.map(post => {
 
               const image =
-                blogImages[post.title.trim().toLowerCase()]
+                blogImage(post)
 
               return (
 

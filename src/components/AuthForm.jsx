@@ -10,24 +10,12 @@ import {
 } from 'lucide-react'
 
 import { Page, Form } from '../ui'
-import { list, save } from '../api'
+import { read, save } from '../api'
+import { hashSecret, normalizeEmail } from '../auth'
 import '../styles/auth.css'
 
 
 // Existing password hashing
-
-const hash = async t =>
-  Array.from(
-    new Uint8Array(
-      await crypto.subtle.digest(
-        'SHA-256',
-        new TextEncoder().encode(t)
-      )
-    )
-  )
-    .map(b => b.toString(16).padStart(2, '0'))
-    .join('')
-
 
 const features = [
   {
@@ -56,13 +44,13 @@ export default function AuthForm({ register }) {
 
   const done = async d => {
 
-    const email = d.email.trim().toLowerCase()
+    const email = normalizeEmail(d.email)
 
-    const users = list('users')
+    const users = read('users')
 
-    const found = users.find(u => u.email === email)
+    const found = users.find(u => normalizeEmail(u.email) === email)
 
-    const pass = await hash(d.password)
+    const pass = await hashSecret(d.password)
 
     if (register) {
 
@@ -236,6 +224,9 @@ export default function AuthForm({ register }) {
                   : 'Log in'
               }
               onDone={done}
+              passwordMode={register ? 'new-password' : 'current-password'}
+              confirmPassword={!!register}
+              passwordHelp={!register && <Link className="forgot-password-link" to="/forgot-password">Forgot password?</Link>}
             />
 
 

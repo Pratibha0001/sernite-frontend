@@ -634,3 +634,397 @@
   }
 
 }
+/* ==================================
+   PREMIUM ADMIN DASHBOARD
+================================== */
+
+.admin-dashboard-page {
+  --admin-dark: linear-gradient(135deg, #0f172a, #123e45);
+  --admin-mint: #99f6e4;
+}
+
+
+/* 1. DASHBOARD STAT CARDS */
+
+.admin-dashboard-page .admin-stat-card {
+  background: var(--admin-dark) !important;
+  border: 1px solid #28615f;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-dashboard-page .admin-stat-card h3 {
+  color: #cbd5e1 !important;
+}
+
+.admin-dashboard-page .admin-stat-count {
+  color: #ffffff !important;
+  font-size: 44px;
+}
+
+.admin-dashboard-page .admin-stat-icon {
+  background: #99f6e4 !important;
+  color: #134e4a !important;
+  border-radius: 14px;
+}
+
+.admin-dashboard-page .admin-stat-link {
+  color: #99f6e4 !important;
+  border-top-color: rgba(255, 255, 255, 0.15);
+}
+
+.admin-dashboard-page .admin-stat-card:hover {
+  transform: translateY(-5px);
+  border-color: #5eead4;
+  box-shadow: 0 16px 35px rgba(15, 118, 110, 0.2);
+}
+
+
+/* 2. PREMIUM SECTION HEADERS */
+
+.admin-dashboard-page .admin-content-section {
+  background: #edf3f3 !important;
+  border: 1px solid #cddcde;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+}
+
+.admin-dashboard-page .admin-section-header {
+  background: var(--admin-dark) !important;
+  padding: 25px;
+  border-radius: 14px;
+  border: none;
+}
+
+.admin-dashboard-page .admin-section-header h2 {
+  color: #ffffff !important;
+}
+
+.admin-dashboard-page .admin-section-header p {
+  color: #cbd5e1 !important;
+}
+
+.admin-dashboard-page .admin-record-count {
+  background: #99f6e4 !important;
+  color: #134e4a !important;
+  border-radius: 8px;
+}
+
+
+/* 3. REGISTERED USERS TABLE */
+
+.admin-dashboard-page .admin-table-wrapper {
+  border: 1px solid #b8cdcf;
+  border-radius: 14px;
+  background: #ffffff;
+  overflow-x: auto;
+}
+
+.admin-dashboard-page .admin-users-table caption {
+  background: #dceceb !important;
+  color: #134e4a !important;
+  font-weight: 600;
+  padding: 18px 20px;
+}
+
+.admin-dashboard-page .admin-users-table thead th {
+  background: #173b46 !important;
+  color: #ffffff !important;
+  padding: 20px;
+  font-size: 14px;
+}
+
+.admin-dashboard-page .admin-users-table tbody tr {
+  background: #ffffff;
+}
+
+.admin-dashboard-page .admin-users-table tbody tr:nth-child(even) {
+  background: #eaf3f2;
+}
+
+.admin-dashboard-page .admin-users-table tbody tr:hover {
+  background: #d5ebe7;
+}
+
+.admin-dashboard-page .admin-users-table tbody :is(th, td) {
+  background: transparent !important;
+  padding: 20px;
+  border-bottom: 1px solid #d1e2e2;
+  color: #334155;
+}
+
+.admin-dashboard-page .admin-users-table tbody th {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+
+/* 4. INQUIRIES CARDS */
+
+.admin-dashboard-page .admin-inquiry-card {
+  background: #ffffff !important;
+  border: 1px solid #bcd4d5;
+  border-radius: 18px;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.06);
+}
+
+.admin-dashboard-page .admin-inquiry-header {
+  background: var(--admin-dark) !important;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.admin-dashboard-page .admin-inquiry-person h3 {
+  color: #ffffff !important;
+}
+
+.admin-dashboard-page .admin-inquiry-avatar {
+  background: #99f6e4 !important;
+  color: #134e4a !important;
+}
+
+.admin-dashboard-page .admin-inquiry-type {
+  color: #99f6e4 !important;
+}
+
+.admin-dashboard-page .admin-inquiry-date {
+  color: #cbd5e1 !important;
+}
+
+.admin-dashboard-page .admin-inquiry-details {
+  background: #e8f1f2 !important;
+  border: 1px solid #c9dfe0;
+  border-radius: 12px;
+}
+
+.admin-dashboard-page .admin-inquiry-details dt {
+  color: #115e59;
+  font-weight: 700;
+}
+
+.admin-dashboard-page .admin-inquiry-details dd {
+  color: #334155;
+}
+
+.admin-dashboard-page .admin-inquiry-message {
+  background: #f0f5f5;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-left: 4px solid #0f766e;
+  border-radius: 8px;
+}
+
+.admin-dashboard-page .admin-inquiry-footer {
+  border-top: 1px solid #cddcde;
+}
+
+.admin-dashboard-page .admin-inquiry-footer select {
+  background: #e8f3f2;
+  border-color: #7ca7a3;
+}
+
+.admin-dashboard-page .admin-inquiry-card:hover {
+  border-color: #0f766e;
+  box-shadow: 0 10px 25px rgba(15, 118, 110, 0.10);
+}
+
+
+/* 5. CONTENT MANAGEMENT TABS */
+
+.admin-dashboard-page .manage-tabs {
+  background: #102e3b !important;
+  padding: 10px;
+  border-radius: 12px;
+  gap: 8px;
+}
+
+.admin-dashboard-page .manage-tab {
+  background: #204550 !important;
+  color: #e2e8f0 !important;
+  border-radius: 9px;
+}
+
+.admin-dashboard-page .manage-tab.active {
+  background: #0f766e !important;
+  color: #ffffff !important;
+}
+
+.admin-dashboard-page .manage-tab:hover {
+  background: #115e59 !important;
+  color: #ffffff !important;
+}
+
+
+/* 6. ADD BLOG POST / CONTENT FORM */
+
+.admin-dashboard-page .manage-form-card {
+  background: #ffffff !important;
+  border: 1px solid #bcd4d5;
+  border-radius: 16px;
+}
+
+.admin-dashboard-page .manage-form-heading {
+  background: var(--admin-dark) !important;
+  padding: 22px;
+  border-radius: 12px;
+  border-bottom: none;
+}
+
+.admin-dashboard-page .manage-form-heading h4 {
+  color: #ffffff !important;
+}
+
+.admin-dashboard-page .manage-form-heading p {
+  color: #cbd5e1 !important;
+}
+
+.admin-dashboard-page .manage-heading-icon {
+  background: #99f6e4 !important;
+  color: #134e4a !important;
+}
+
+.admin-dashboard-page .manage-form-card :is(input, textarea) {
+  background: #f1f6f6;
+  border: 1px solid #b4cdce;
+  color: #0f172a;
+  border-radius: 9px;
+}
+
+.admin-dashboard-page .manage-form-card :is(input, textarea):focus {
+  border-color: #0f766e;
+}
+
+
+/* 7. BLOG AND OTHER CONTENT RECORDS */
+
+.admin-dashboard-page .manage-record-card {
+  background: #ffffff !important;
+  border: 1px solid #bdd2d3;
+  border-left: 4px solid #0f766e;
+  border-radius: 14px;
+  box-shadow: 0 5px 15px rgba(15, 23, 42, 0.06);
+  transition: box-shadow 0.3s ease;
+}
+
+.admin-dashboard-page .manage-record-card h5 {
+  color: #0f172a !important;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.admin-dashboard-page .manage-record-text {
+  color: #475569 !important;
+  line-height: 1.8;
+}
+
+.admin-dashboard-page .manage-category {
+  background: #134e4a !important;
+  color: #ffffff !important;
+  border-radius: 6px;
+}
+
+.admin-dashboard-page .manage-record-count {
+  background: #134e4a !important;
+  color: #ffffff !important;
+}
+
+.admin-dashboard-page .manage-record-card:hover {
+  box-shadow: 0 10px 24px rgba(15, 118, 110, 0.12);
+}
+
+
+/* 8. CAREER APPLICATIONS */
+
+.admin-dashboard-page .manage-applications {
+  padding-top: 30px;
+  border-top: 1px solid #bcd4d5;
+}
+
+.admin-dashboard-page .manage-application-card {
+  background: #ffffff !important;
+  border: 1px solid #bcd4d5;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+}
+
+.admin-dashboard-page .manage-applicant-header {
+  background: var(--admin-dark) !important;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.admin-dashboard-page .manage-applicant-header h4 {
+  color: #ffffff !important;
+}
+
+.admin-dashboard-page .manage-applicant-header p {
+  color: #cbd5e1 !important;
+}
+
+.admin-dashboard-page .manage-applicant-avatar {
+  background: #99f6e4 !important;
+  color: #134e4a !important;
+}
+
+.admin-dashboard-page .manage-applicant-details {
+  background: #e8f1f2 !important;
+  padding: 18px;
+  border-radius: 10px;
+}
+
+.admin-dashboard-page .manage-applicant-details dt {
+  color: #115e59 !important;
+  font-weight: 700;
+}
+
+.admin-dashboard-page .manage-applicant-details dd {
+  color: #334155 !important;
+  overflow-wrap: anywhere;
+}
+
+.admin-dashboard-page .manage-resume-details {
+  background: #edf4f4 !important;
+  border: 1px solid #c6dbdc;
+  border-radius: 10px;
+}
+
+.admin-dashboard-page .manage-resume-details summary {
+  color: #115e59 !important;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+
+/* 9. MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+  .admin-dashboard-page .admin-section-header,
+  .admin-dashboard-page .admin-inquiry-header,
+  .admin-dashboard-page .manage-form-heading,
+  .admin-dashboard-page .manage-applicant-header {
+    padding: 16px;
+  }
+
+  .admin-dashboard-page .admin-stat-count {
+    font-size: 34px;
+  }
+
+  .admin-dashboard-page .manage-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* 10. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-dashboard-page * {
+    transition: none !important;
+  }
+
+  .admin-dashboard-page .admin-stat-card:hover {
+    transform: none;
+  }
+}

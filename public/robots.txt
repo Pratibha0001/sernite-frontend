@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sernite-frontend.vercel.app/sitemap.xml

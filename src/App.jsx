@@ -19,6 +19,8 @@ import Blog from './pages/Blog'
 import BlogDetail from './pages/BlogDetail'
 import Register from './pages/Register'
 import Login from './pages/Login'
+import ForgotPassword from './pages/ForgotPassword'
+import StorageNotice from './components/StorageNotice'
 import Dashboard from './pages/Dashboard'
 import AdminDashboard from './pages/AdminDashboard'
 import Inquiries from './pages/Inquiries'
@@ -33,7 +35,7 @@ import AiMl from './pages/services/AiMl'
 import UiUxDesign from './pages/services/UiUxDesign'
 import Ecommerce from './pages/services/Ecommerce'
 import CrmErp from './pages/services/CrmErp'
-export default function App(){return <><Navbar/>
+export default function App(){return <><Navbar/><StorageNotice/>
  <Routes>
   <Route path="/" element={<Home/>}/>
   <Route path="/about" element={<About/>}/>
@@ -53,6 +55,7 @@ export default function App(){return <><Navbar/>
   <Route path="/blog/:slug" element={<BlogDetail/>}/>
   <Route path="/register" element={<Register/>}/>
   <Route path="/login" element={<Login/>}/>
+  <Route path="/forgot-password" element={<ForgotPassword/>}/>
   <Route path="/dashboard" element={<Dashboard/>}/>
   <Route path="/admin" element={<AdminDashboard/>}/>
   <Route path="/admin/inquiries" element={<Inquiries/>}/>

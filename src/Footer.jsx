@@ -24,8 +24,9 @@ const cols = {
   Account: [
     ["/login", "Log in"],
     ["/register", "Register"],
+    ["/forgot-password", "Forgot password?"],
     ["/dashboard", "My dashboard"],
-    ["/admin", "Admin"],
+    ["/admin", "Admin demo"],
     ["/admin/inquiries", "Inquiries"],
   ],
 };
@@ -53,7 +54,7 @@ export default function Footer() {
 
           <div className="footer-email">
             <Mail size={18} aria-hidden="true" />
-            <span>hello@sernite.example</span>
+            <span>hello@sernite.example (demo)</span>
           </div>
 
         </div>

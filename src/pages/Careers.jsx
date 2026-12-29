@@ -25,12 +25,14 @@ export default function Careers() {
   const apply = async d => {
     const file = d.resume
 
-    if (!file.name.toLowerCase().endsWith('.pdf'))
+    if (!file?.name || !file.name.toLowerCase().endsWith('.pdf'))
       return 'Please upload your resume as a PDF.'
 
-    if (file.size > 1024 * 1024)
+    if (!file.size || file.size > 1024 * 1024)
       return 'Resume must be smaller than 1 MB.'
 
+    const signature = await file.slice(0, 5).text()
+    if (signature !== '%PDF-') return 'Please choose a valid PDF file.'
     const resumeData = await toDataUrl(file)
 
     save('applications', [

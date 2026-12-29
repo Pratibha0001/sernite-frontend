@@ -232,3 +232,77 @@
     transform: none;
   }
 }
+/* Portfolio - Three Equal Project Cards */
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.portfolio-grid > * {
+  grid-column: auto !important;
+  grid-row: auto;
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.portfolio-grid img {
+  display: block;
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.portfolio-grid h3 {
+  font-size: 23px;
+  line-height: 1.4;
+}
+
+.portfolio-grid > *:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(15, 118, 110, 0.15);
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 1001px) {
+  .portfolio-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 24px !important;
+  }
+
+  .portfolio-grid > * {
+    grid-column: span 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .portfolio-grid img {
+    width: 100% !important;
+    height: 230px !important;
+    object-fit: cover;
+  }
+}

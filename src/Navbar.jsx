@@ -1,11 +1,12 @@
 import { useState, useEffect, useRef } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import { services } from "./data";
+import { list, save } from "./api";
 import { setSeo } from "./seo";
 import "./styles/navbar.css";
 
-const items = [
+const publicItems = [
   ["/", "Home"],
   [
     "/services",
@@ -44,22 +45,35 @@ const items = [
       ["/quote", "Request a quote"],
     ],
   ],
-  [
-    "/login",
-    "Log in",
-    [
-      ["/login", "Log in"],
-      ["/register", "Register"],
-      ["/dashboard", "My dashboard"],
-      ["/admin", "Admin"],
-    ],
-  ],
+
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [sub, setSub] = useState("");
   const { pathname } = useLocation();
+  const navigate = useNavigate()
+  const [session, setSession] = useState(() => list('user')[0])
+  const items = [...publicItems, session
+    ? ['/dashboard', 'My account', [['/dashboard','My dashboard'], ['/admin','Admin demo'], ['sign-out','Sign out']]]
+    : ['/login','Log in', [['/login','Log in'], ['/register','Register'], ['/forgot-password','Forgot password?'], ['/admin','Admin demo']]]]
+  useEffect(() => {
+    const sync = () => setSession(list('user')[0])
+    window.addEventListener('storage', sync)
+    window.addEventListener('sernite-storage-change', sync)
+    return () => {
+      window.removeEventListener('storage', sync)
+      window.removeEventListener('sernite-storage-change', sync)
+    }
+  }, [])
+  function signOut() {
+    try {
+      save('user', [])
+      setOpen(false)
+      setSub('')
+      navigate('/login', { replace: true })
+    } catch { /* StorageNotice reports the failure. */ }
+  }
 
   const navRef = useRef(null);
   const menuRef = useRef(null);
@@ -224,13 +238,15 @@ export default function Navbar() {
                   {children && (
                     <div
                       id={`navbar-submenu-${index}`}
-                      className="navbar-submenu"
+                      className={`navbar-submenu ${
+  to === "/services" ? "navbar-mega-menu" : ""
+}`}
                       hidden={sub !== to}
                     >
                       <ul>
                         {children.map(([url, text]) => (
                           <li key={url}>
-                            <Link to={url}>{text}</Link>
+                            {url === 'sign-out' ? <button className="navbar-signout" type="button" onClick={signOut}>{text}</button> : <Link to={url} onClick={() => { setOpen(false); setSub('') }}>{text}</Link>}
                           </li>
                         ))}
                       </ul>

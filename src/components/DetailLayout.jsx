@@ -1,3 +1,4 @@
+import { blogImage, projectImage } from "../media"
 import { Link, useParams } from 'react-router-dom'
 
 import {
@@ -6,8 +7,7 @@ import {
   Code2,
   Layers,
   BookOpen,
-  User,
-  CalendarDays
+  User
 } from 'lucide-react'
 
 import { Page } from '../ui'
@@ -15,16 +15,6 @@ import { proj, blog } from '../shared'
 import NotFound from '../pages/NotFound'
 import '../styles/detail-layout.css'
 
-
-const projectImages = {
-  'retail online store': 'project-retail.webp',
-  'clinic booking app': 'project-clinic.webp',
-  'sales crm': 'project-crm.webp'
-}
-
-const blogImages = {
-  'why teams pick the mern stack': 'blog-mern.webp'
-}
 
 export default function DetailLayout({ items, back }) {
 
@@ -36,9 +26,7 @@ export default function DetailLayout({ items, back }) {
 
   const isBlog = back === '/blog'
 
-  const imageMap = isBlog ? blogImages : projectImages
-
-  const image = imageMap[p.title.toLowerCase().trim()]
+  const image = isBlog ? blogImage(p) : projectImage(p)
 
   const PlaceholderIcon = isBlog ? BookOpen : Layers
 
@@ -58,7 +46,7 @@ export default function DetailLayout({ items, back }) {
         p.cat + (
           p.tech
             ? ', ' + p.tech
-            : ', Sernite team, December 2026'
+            : ', Sernite team, '
         )
       }
     >
@@ -146,18 +134,7 @@ export default function DetailLayout({ items, back }) {
 
                 </span>
 
-                <span>
-
-                  <CalendarDays
-                    size={17}
-                    aria-hidden="true"
-                  />
-
-                  <time dateTime="2026-12">
-                    December 2026
-                  </time>
-
-                </span>
+                
 
               </div>
 

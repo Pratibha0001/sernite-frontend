@@ -415,3 +415,48 @@
     transform: none;
   }
 }
+/* Dark Careers Job Cards */
+
+main .careers-job-card {
+  background: linear-gradient(
+    135deg, #0f172a, #123e45
+  ) !important;
+  border: 1px solid rgba(94, 234, 212, 0.2);
+  color: #ffffff;
+  transition: all 0.3s ease;
+}
+
+main .careers-job-card h3 {
+  color: #ffffff !important;
+}
+
+main .careers-job-card p {
+  color: #cbd5e1 !important;
+}
+
+/* Icon */
+
+main .careers-job-card .careers-job-icon {
+  background: #99f6e4 !important;
+  color: #134e4a !important;
+}
+
+/* Apply Now Button */
+
+main .careers-job-card .careers-apply-link {
+  background: transparent !important;
+  color: #99f6e4 !important;
+  border-top-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Hover Effect */
+
+main .careers-job-card:hover {
+  transform: translateY(-5px);
+  border-color: #5eead4;
+  box-shadow: 0 15px 35px rgba(15, 118, 110, 0.25);
+}
+
+main .careers-job-card .careers-apply-link:hover {
+  color: #ffffff !important;
+}

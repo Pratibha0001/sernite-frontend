@@ -16,6 +16,8 @@ import {
 } from 'lucide-react'
 
 import { Page } from '../ui'
+import RecoverySettings from '../components/RecoverySettings'
+import { normalizeEmail } from '../auth'
 import { list, save } from '../api'
 import '../styles/dashboard.css'
 
@@ -30,20 +32,20 @@ export default function Dashboard() {
   // Existing login protection
 
   if (!u) {
-    return <Navigate to="/login" />
+    return <Navigate to="/login" replace />
   }
 
 
   // User's contact messages
 
   const contacts = list('contacts')
-    .filter(x => x.email === u.email)
+    .filter(x => normalizeEmail(x.email) === normalizeEmail(u.email))
 
 
   // User's quote requests
 
   const quotes = list('quotes')
-    .filter(x => x.email === u.email)
+    .filter(x => normalizeEmail(x.email) === normalizeEmail(u.email))
 
 
   // Combine existing enquiries
@@ -86,9 +88,12 @@ export default function Dashboard() {
 
   const handleSignOut = () => {
 
-    save('user', [])
-
-    nav('/login')
+    try {
+      save('user', [])
+      nav('/login')
+    } catch {
+      // The shared storage notice explains the browser storage error.
+    }
 
   }
 
@@ -353,6 +358,8 @@ export default function Dashboard() {
 
         </section>
 
+
+        <RecoverySettings email={u.email} />
 
         {/* Help Section */}
 

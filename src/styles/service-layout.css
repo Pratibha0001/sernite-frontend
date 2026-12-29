@@ -470,3 +470,297 @@
     transform: none;
   }
 }
+/* Dark Service Detail Cards */
+
+.service-detail :is(
+  .service-feature-card,
+  .service-deliverable-card,
+  .service-benefit-card,
+  .service-detail-technologies,
+  .service-related-link
+) {
+  background: linear-gradient(
+    135deg, #0f172a, #123e45
+  ) !important;
+  border: 1px solid #28615f;
+  border-radius: 18px;
+  color: #ffffff;
+  transition: transform 0.3s ease,
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+/* White Headings */
+
+.service-detail :is(
+  .service-feature-card,
+  .service-deliverable-card,
+  .service-benefit-card,
+  .service-detail-technologies
+) :is(h2, h3) {
+  color: #ffffff !important;
+}
+
+/* Description */
+
+.service-detail :is(
+  .service-feature-card,
+  .service-deliverable-card,
+  .service-benefit-card,
+  .service-detail-technologies
+) p {
+  color: #cbd5e1 !important;
+}
+
+/* Mint Green Icons */
+
+.service-detail .service-detail-icon {
+  background: #99f6e4 !important;
+  color: #134e4a !important;
+  border-radius: 14px;
+}
+
+/* Related Services */
+
+.service-detail .service-related-link span {
+  color: #ffffff !important;
+}
+
+.service-detail .service-related-link svg {
+  color: #99f6e4 !important;
+}
+
+/* Hover Effect */
+
+.service-detail :is(
+  .service-feature-card,
+  .service-deliverable-card,
+  .service-benefit-card,
+  .service-detail-technologies,
+  .service-related-link
+):hover {
+  transform: translateY(-5px);
+  border-color: #5eead4;
+  box-shadow: 0 15px 30px rgba(15, 118, 110, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-detail :is(
+    .service-feature-card,
+    .service-deliverable-card,
+    .service-benefit-card,
+    .service-detail-technologies,
+    .service-related-link
+  ) {
+    transition: none;
+    transform: none !important;
+  }
+}
+/* Premium Service Process Timeline */
+
+.service-detail .service-detail-process {
+  padding: 45px 30px;
+  border-radius: 24px;
+  background: linear-gradient(
+    135deg, #0f172a, #123e45
+  ) !important;
+  text-align: center;
+}
+
+.service-detail-process .service-detail-eyebrow {
+  display: block;
+  text-align: center;
+  color: #99f6e4;
+}
+
+.service-detail-process h2 {
+  text-align: center;
+  color: #ffffff !important;
+  font-size: clamp(28px, 4vw, 38px);
+  margin: 15px 0 35px;
+}
+
+.service-detail-process .service-process-steps {
+  display: grid;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 0;
+  margin: 0;
+}
+
+.service-process-steps li {
+  position: relative;
+  display: grid;
+  grid-template-rows: 100px 64px 100px;
+  justify-items: center;
+  align-items: center;
+  gap: 0;
+}
+
+/* Connecting Line */
+
+.service-process-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(100% + 16px);
+  height: 2px;
+  background: #5eead4;
+  box-shadow: 0 0 10px rgba(94, 234, 212, 0.35);
+}
+
+/* Step Number */
+
+.service-process-steps .service-process-number {
+  position: relative;
+  grid-row: 2;
+  width: 60px;
+  height: 60px;
+  z-index: 2;
+  background: #174b53 !important;
+  border: 2px solid #5eead4;
+  color: #99f6e4 !important;
+  box-shadow: 0 0 20px rgba(94, 234, 212, 0.2);
+  transition: box-shadow 0.3s ease;
+}
+
+/* Process Cards */
+
+.service-process-steps .service-process-title {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 18px 10px;
+  background: rgba(94, 234, 212, 0.08);
+  border: 1px solid rgba(94, 234, 212, 0.3);
+  border-radius: 12px;
+  color: #ffffff !important;
+  font-weight: 600;
+  font-size: 14px;
+  text-align: center;
+  transition: box-shadow 0.3s ease;
+  grid-column: 1;
+}
+
+.service-process-steps li:nth-child(odd) .service-process-title {
+  grid-row: 1;
+  align-self: end;
+  margin-bottom: 22px;
+}
+
+.service-process-steps li:nth-child(even) .service-process-title {
+  grid-row: 3;
+  align-self: start;
+  margin-top: 22px;
+}
+
+/* Vertical Connectors */
+
+.service-process-title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  height: 24px;
+  background: #5eead4;
+}
+
+.service-process-steps li:nth-child(odd) .service-process-title::after {
+  top: 100%;
+}
+
+.service-process-steps li:nth-child(even) .service-process-title::after {
+  bottom: 100%;
+}
+
+/* Hover Glow */
+
+.service-process-steps li:hover .service-process-number,
+.service-process-steps li:hover .service-process-title {
+  border-color: #99f6e4;
+  box-shadow: 0 0 22px rgba(94, 234, 212, 0.3);
+}
+
+/* Mobile and Tablet */
+
+@media (max-width: 900px) {
+  .service-detail-process .service-process-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .service-process-steps li {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .service-process-steps li:not(:last-child)::after {
+    top: 50%;
+    left: 29px;
+    width: 2px;
+    height: calc(100% + 20px);
+  }
+
+  .service-process-steps li .service-process-title {
+    margin: 0 !important;
+    align-self: center !important;
+    flex: 1;
+    text-align: left;
+  }
+
+  .service-process-title::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-process-title,
+  .service-process-number {
+    transition: none !important;
+  }
+}
+/* Four Service Feature Cards in One Row */
+
+.service-detail .service-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.service-detail .service-feature-card {
+  padding: 24px;
+  min-width: 0;
+}
+
+.service-detail .service-feature-card h3 {
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.service-detail .service-feature-card p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+  .service-detail .service-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .service-detail .service-feature-grid {
+    grid-template-columns: 1fr !important;
+  }
+}

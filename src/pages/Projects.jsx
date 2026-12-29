@@ -1,3 +1,4 @@
+import { projectImage } from "../media"
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -8,12 +9,6 @@ import {
 import { Page } from '../ui'
 import { P } from '../shared'
 import '../styles/projects.css'
-
-const projectImages = {
-  'retail online store': 'project-retail.webp',
-  'clinic booking app': 'project-clinic.webp',
-  'sales crm': 'project-crm.webp'
-}
 
 export default function Projects() {
 
@@ -52,7 +47,7 @@ export default function Projects() {
           {projects.map(project => {
 
             const image =
-              projectImages[project.title.toLowerCase().trim()]
+              projectImage(project)
 
             const technologies = String(project.tech || '')
               .split(',')

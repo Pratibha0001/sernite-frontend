@@ -4,6 +4,7 @@ import App from './App'
 import './styles/styles.css'
 import './styles/theme.css'
 import './styles/polish.css'
+import './styles/premium.css'
 createRoot(document.getElementById('root')).render(<BrowserRouter
   future={{
     v7_startTransition: true,

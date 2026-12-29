@@ -1,18 +1,17 @@
+import { useState } from "react"
+import { projectImage } from "../media"
 import { Link } from 'react-router-dom'
 import { ArrowRight, Layers } from 'lucide-react'
 import { Page } from '../ui'
 import { P } from '../shared'
 import '../styles/portfolio.css'
 
-const projectImages = {
-  'retail online store': 'project-retail.webp',
-  'clinic booking app': 'project-clinic.webp',
-  'sales crm': 'project-crm.webp'
-}
-
 export default function Portfolio() {
 
   const projects = P()
+  const [category, setCategory] = useState("")
+  const categories = [...new Set(projects.map(p => p.cat).filter(Boolean))]
+  const filtered = projects.filter(p => !category || p.cat === category)
 
   return (
     <Page
@@ -37,7 +36,13 @@ export default function Portfolio() {
 
         </div>
 
-        {projects.length === 0 ? (
+        <div className="portfolio-filter" aria-label="Filter projects">
+          <button type="button" aria-pressed={!category} onClick={() => setCategory('')}>All projects</button>
+          {categories.map(cat => <button key={cat} type="button" aria-pressed={category === cat} onClick={() => setCategory(cat)}>{cat}</button>)}
+        </div>
+        <p className="portfolio-count" role="status">{filtered.length} {filtered.length === 1 ? 'project' : 'projects'}</p>
+
+        {filtered.length === 0 ? (
 
           <p className="portfolio-empty">
             No projects available at the moment.
@@ -47,10 +52,10 @@ export default function Portfolio() {
 
           <div className="portfolio-grid">
 
-            {projects.map((project) => {
+            {filtered.map((project) => {
 
               const image =
-                projectImages[project.title.trim().toLowerCase()]
+                projectImage(project)
 
               return (
 

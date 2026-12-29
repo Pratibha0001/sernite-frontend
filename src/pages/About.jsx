@@ -85,54 +85,43 @@ export default function About() {
 
   </div>
 
-  <div className="about-values-grid">
+ <div className="about-values-grid">
+  {[
+    {
+      title: "Mission",
+      image: "mission.png",
+      text: "Solve real business problems with practical technology."
+    },
+    {
+      title: "Vision",
+      image: "vision.png",
+      text: "Be a long-term technology partner for growing businesses."
+    },
+    {
+      title: "Values",
+      image: "values.png",
+      text: "Honesty, quality, ownership and clear communication."
+    }
+  ].map(item => (
+    <article className="about-value-card" key={item.title}>
 
-    <article className="about-value-card">
+      <img
+        className="about-value-image"
+        src={import.meta.env.BASE_URL + item.image}
+        alt=""
+        loading="lazy"
+        width="640"
+        height="400"
+      />
 
-      <div className="about-value-icon">
-        <Target size={28} aria-hidden="true" />
+      <div className="about-value-content">
+        <h3>{item.title}</h3>
+        <p>{item.text}</p>
       </div>
 
-      <h3>Mission</h3>
-
-      <p>
-        Solve real business problems with
-        practical technology.
-      </p>
-
     </article>
-
-    <article className="about-value-card">
-
-      <div className="about-value-icon">
-        <Eye size={28} aria-hidden="true" />
-      </div>
-
-      <h3>Vision</h3>
-
-      <p>
-        Be a long-term technology partner
-        for growing businesses.
-      </p>
-
-    </article>
-
-    <article className="about-value-card">
-
-      <div className="about-value-icon">
-        <HeartHandshake size={28} aria-hidden="true" />
-      </div>
-
-      <h3>Values</h3>
-
-      <p>
-        Honesty, quality, ownership and
-        clear communication.
-      </p>
-
-    </article>
-
-  </div>
+  ))}
+</div>
 </section>
      <section
   className="about-expertise"
@@ -207,48 +196,48 @@ export default function About() {
 
   </div>
 </section>
-      <section
-  className="about-process"
-  aria-labelledby="about-process-heading"
->
-  <div className="about-process-heading">
-
-    <span className="about-eyebrow">
-      OUR PROCESS
-    </span>
-
-    <h2 id="about-process-heading">
-      How we solve problems
-    </h2>
-
+      <section className="about-roadmap">
+  <div className="roadmap-heading">
+    <span>OUR PROCESS</span>
+    <h2>How we solve problems</h2>
+    <p>From understanding your business to delivering the right solution.</p>
   </div>
 
-  <ol className="about-process-grid">
-
+  <div className="roadmap-track">
     {[
-      "Understand the problem",
-      "Plan the solution",
-      "Design and build",
-      "Test with users",
-      "Launch and support"
+      {
+        title: "Discovery",
+        text: "Understand your business and requirements."
+      },
+      {
+        title: "Strategy",
+        text: "Plan the right technology and solution."
+      },
+      {
+        title: "Development",
+        text: "Design and build reliable software."
+      },
+      {
+        title: "Testing",
+        text: "Validate functionality and user experience."
+      },
+      {
+        title: "Launch & Support",
+        text: "Deploy, maintain and improve."
+      }
     ].map((step, index) => (
-
-      <li className="about-process-step" key={step}>
-
-        <span
-          className="about-step-number"
-          aria-hidden="true"
-        >
+      <div className="roadmap-step" key={step.title}>
+        <div className="roadmap-number">
           {String(index + 1).padStart(2, "0")}
-        </span>
+        </div>
 
-        <h3>{step}</h3>
-
-      </li>
-
+        <div className="roadmap-card">
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </div>
+      </div>
     ))}
-
-  </ol>
+  </div>
 </section>
       <section
   className="about-approach"

@@ -1,0 +1,896 @@
+/* Shared design system: one palette and elevation system across all screens. */
+:root {
+  --ink: #102334;
+  --blue: #116b61;
+  --mint: #99f6e4;
+  --bg: #f6f8f8;
+  --line: #dce7e9;
+  --surface: #fff;
+  --shadow-card: 0 7px 24px rgba(15, 38, 50, 0.065);
+  --radius-card: 18px;
+}
+
+html {
+  scroll-padding-top: 110px;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse at 90% 5%, #eaf6f4, transparent 28rem), var(--bg);
+}
+
+main {
+  min-width: 0;
+  padding-inline: max(20px, calc((100% - 1180px) / 2));
+}
+
+img {
+  max-width: 100%;
+}
+
+main h2 {
+  font-size: clamp(1.55rem, 2.8vw, 2.3rem);
+  letter-spacing: -0.045em;
+}
+
+main :where(p, li) {
+  overflow-wrap: break-word;
+}
+
+#content:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 3px solid #0f766e;
+  outline-offset: 4px;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn {
+  min-height: 44px;
+}
+
+.site-navbar .navbar-signout {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  color: #0f766e;
+  font: inherit;
+  font-weight: 600;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 15px;
+  cursor: pointer;
+}
+
+.site-navbar .navbar-signout:hover {
+  background: #e6f6f3;
+}
+
+.site-navbar .navbar-toggle {
+  min-height: 38px;
+}
+
+/* Shared inner header: atmospheric technical pattern, no fake badges or metrics. */
+.inner-page-header {
+  isolation: isolate;
+  padding: clamp(38px, 5vw, 76px) 5% clamp(45px, 6vw, 90px);
+  background:
+    radial-gradient(ellipse at 82% 35%, #1b696b80, transparent 42%),
+    linear-gradient(115deg, #101b2c, #142d3d 62%, #104343);
+}
+
+.inner-page-header::before,
+.inner-page-header::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.inner-page-header::before {
+  inset: 0;
+  opacity: 0.22;
+  background-image:
+    linear-gradient(#93f0df30 1px, transparent 1px),
+    linear-gradient(90deg, #93f0df30 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(90deg, transparent 38%, #000);
+}
+
+.inner-page-header::after {
+  width: 430px;
+  aspect-ratio: 1;
+  right: 10%;
+  top: -165px;
+  border-radius: 50%;
+  border: 1px solid #8df0e045;
+  box-shadow:
+    0 0 0 44px #8df0e010,
+    0 0 0 88px #8df0e00d,
+    0 0 0 132px #8df0e008;
+}
+
+.inner-header-container {
+  max-width: 1180px;
+}
+
+.inner-page-header h1 {
+  max-width: 24ch;
+  font-size: clamp(2.05rem, 4.5vw, 3.65rem);
+  letter-spacing: -0.045em;
+}
+
+.inner-header-intro {
+  max-width: 65ch;
+  color: #d4e3eb;
+  font-size: 1.04rem;
+}
+
+.inner-header-accent {
+  width: 78px;
+  height: 3px;
+  background: linear-gradient(90deg, #99f6e4, #179d9c);
+}
+
+/* Cohesive surfaces; original page-specific layouts and data remain intact. */
+main
+  :is(
+    .about-value-card,
+    .about-expertise-card,
+    .about-approach-card,
+    .about-process-step,
+    .service-feature-card,
+    .service-benefit-card,
+    .service-deliverable-card,
+    .portfolio-card,
+    .projects-page-card,
+    .case-study-card,
+    .industries-page-card,
+    .blog-card,
+    .team-member-card,
+    .team-value-card,
+    .testimonials-page-card,
+    .testimonials-commitment-card,
+    .careers-job-card,
+    .faq-page-item,
+    .admin-stat-card,
+    .admin-inquiry-card,
+    .inquiries-stat-card,
+    .inquiries-card,
+    .dashboard-stat-card,
+    .tech-item,
+    .project-card,
+    .industry-card,
+    .testimonial-card
+  ) {
+  border-radius: var(--radius-card);
+  border-color: var(--line);
+  box-shadow: var(--shadow-card);
+}
+
+main
+  :is(
+    .about-value-icon,
+    .about-expertise-icon,
+    .about-approach-icon,
+    .service-detail-icon,
+    .industries-page-icon,
+    .case-study-icon,
+    .team-value-icon,
+    .testimonials-commitment-icon,
+    .careers-job-icon,
+    .admin-stat-icon,
+    .inquiries-stat-icon,
+    .dashboard-stat-icon,
+    .industry-icon
+  ) {
+  background: linear-gradient(140deg, #d8f7ef, #effaf8);
+  color: #0f766e;
+  border: 1px solid #d2ece7;
+  border-radius: 16px;
+}
+
+@media (hover: hover) {
+  main
+    :is(
+      .about-value-card,
+      .about-expertise-card,
+      .service-feature-card,
+      .portfolio-card,
+      .projects-page-card,
+      .case-study-card,
+      .industries-page-card,
+      .blog-card,
+      .team-member-card,
+      .testimonials-page-card,
+      .careers-job-card,
+      .project-card,
+      .industry-card
+    ):hover {
+    border-color: #76bcb5;
+    box-shadow: 0 18px 38px #0f766e19;
+  }
+}
+
+main
+  :is(
+    .about-contact,
+    .projects-page-cta,
+    .case-studies-cta,
+    .industries-page-cta,
+    .team-page-cta,
+    .testimonials-page-cta,
+    .dashboard-help
+  ) {
+  background:
+    radial-gradient(ellipse at 88% 30%, #1a646777, transparent 60%),
+    linear-gradient(125deg, #101b2c, #143e44);
+  border-radius: 24px;
+  box-shadow: 0 18px 40px #142d3d19;
+}
+
+.about-intro-image img {
+  border: 1px solid #fff;
+  border-radius: 20px;
+  box-shadow: 12px 12px 0 #d5ece7;
+}
+.about-intro-content {
+  min-width: 0;
+}
+
+.team-member-cover {
+  background:
+    radial-gradient(circle at 75% 35%, #236767, transparent 55%),
+    linear-gradient(140deg, #101b2c, #163e45);
+}
+
+.site-footer {
+  background:
+    radial-gradient(ellipse at 12% 25%, #19545860, transparent 45%), #0d1b2c;
+  border-top: 3px solid #2cb9a6;
+}
+
+.site-footer .footer-container {
+  max-width: 1180px;
+}
+
+.site-footer a:focus-visible {
+  outline-color: #99f6e4;
+}
+
+.portfolio-card,
+.blog-card,
+.projects-page-card {
+  overflow: hidden;
+}
+
+.portfolio-image,
+.blog-card-image,
+.projects-page-image {
+  background: #e0eeed;
+}
+
+.portfolio-card img,
+.blog-card img,
+.projects-page-card img {
+  object-fit: cover;
+}
+
+.auth-info-panel {
+  background:
+    radial-gradient(ellipse at 90% 15%, #1e6769a0, transparent 65%),
+    linear-gradient(135deg, #101b2c, #143d43);
+}
+
+/* Consistent form layout, including labels separate from interactive password controls. */
+.form-field {
+  min-width: 0;
+}
+
+.form-field > label,
+.confirm-password > label {
+  display: block;
+  margin: 0 0 7px !important;
+}
+
+.form-field :is(input, textarea, select) {
+  width: 100%;
+  min-width: 0;
+  margin-top: 0;
+}
+
+.form-field select {
+  display: block;
+  min-height: 50px;
+  background: #f8fafc;
+}
+
+.form-field + .form-field {
+  margin-top: 16px;
+}
+
+.form-field .password-wrapper {
+  margin: 0;
+}
+
+.confirm-password {
+  margin-top: 15px;
+}
+
+.forgot-password-link {
+  display: block;
+  width: fit-content;
+  margin: 9px 0 0 auto;
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: #0f766e;
+}
+
+.form-field:last-of-type {
+  margin-bottom: 18px;
+}
+
+.storage-notice {
+  padding: 12px max(20px, calc((100% - 1180px) / 2));
+  background: #fff4df;
+  color: #824219;
+  border-bottom: 1px solid #e9baa0;
+  font-weight: 600;
+}
+
+.recovery-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.recovery-aside,
+.recovery-panel {
+  padding: clamp(25px, 5vw, 54px);
+}
+
+.recovery-aside {
+  background:
+    radial-gradient(ellipse at 90% 15%, #25766b70, transparent 65%), #132d36;
+  color: #99f6e4;
+}
+
+.recovery-aside h2 {
+  color: #fff;
+  margin-top: 24px;
+}
+
+.recovery-aside p {
+  color: #d3e9e6;
+}
+
+.recovery-note {
+  padding: 16px;
+  border: 1px solid #99f6e445;
+  border-radius: 12px;
+  background: #99f6e40c;
+}
+
+.recovery-panel {
+  background: #fff;
+}
+
+.recovery-panel form,
+.recovery-settings form {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  max-width: none;
+}
+
+.recovery-panel input,
+.recovery-settings input {
+  margin-top: 7px;
+}
+
+.recovery-panel a svg {
+  vertical-align: middle;
+}
+
+.recovery-settings {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(20px, 4vw, 34px);
+  box-shadow: var(--shadow-card);
+}
+
+.recovery-settings > svg {
+  color: #0f766e;
+  margin-bottom: 12px;
+}
+
+.recovery-settings form {
+  max-width: 480px;
+}
+
+.recovery-code {
+  display: grid;
+  gap: 10px;
+  border: 1px solid #a4d6cd;
+  border-radius: 12px;
+  padding: 16px;
+  background: #eaf8f5;
+}
+
+.recovery-code code {
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+  color: #134e4a;
+}
+
+.recovery-code button {
+  justify-self: start;
+  border: 1px solid #0f766e;
+  padding: 8px 12px;
+  color: #0f766e;
+  background: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .recovery-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .inner-page-header::after {
+    opacity: 0.3;
+    right: -200px;
+  }
+}
+
+@media (max-width: 768px) {
+  main {
+    padding-inline: 20px;
+  }
+  .about-intro-image img {
+    box-shadow: 5px 5px 0 #d5ece7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .btn:hover {
+    transform: none;
+  }
+}
+
+.media-fallback {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 8/5;
+  width: 100%;
+  background: linear-gradient(135deg, #d7ece9, #eaf6f6);
+  color: #0f766e;
+}
+
+.portfolio-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+.portfolio-filter button {
+  padding: 11px 18px;
+  min-height: 44px;
+  border: 1px solid #c4dcd8;
+  border-radius: 30px;
+  background: #fff;
+  color: #174e48;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.portfolio-filter button[aria-pressed="true"] {
+  background: #0f766e;
+  color: #fff;
+  border-color: #0f766e;
+}
+
+.portfolio-count {
+  margin: 0 0 22px;
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+/* On phones, prioritize the actual sign-in form over duplicated introductory content. */
+@media (max-width: 768px) {
+  .auth-info-panel {
+    display: none;
+  }
+
+  .auth-page-section {
+    padding: 12px 0 32px;
+  }
+
+  .recovery-panel {
+    grid-row: 1;
+  }
+
+  .recovery-aside {
+    grid-row: 2;
+  }
+}
+
+/* Shared design tokens and consistent presentation for the remaining pages. */
+:root {
+  --brand-night: #0c2331;
+  --brand-accent: #116b61;
+  --brand-mint: #a9edda;
+  --surface-tint: #eef7f4;
+}
+body {
+  background: #f6f8f8;
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+main:not(.studio-home) {
+  padding-inline: max(24px, calc((100% - 1240px) / 2));
+}
+main:not(.studio-home) h2 {
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+}
+.site-navbar {
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid #dce7e7;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 3px 14px #132b3410;
+}
+.site-navbar .navbar-logo-icon {
+  border-radius: 11px;
+  background: #116b61;
+}
+.site-navbar .navbar-quote {
+  background: #116b61;
+  border-radius: 9px;
+  box-shadow: none;
+}
+.site-navbar .navbar-quote:hover {
+  background: #0a554d;
+}
+.site-navbar .navbar-link.is-active {
+  color: #116b61;
+}
+.site-navbar .navbar-submenu {
+  border-color: #dce7e7;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px #1023341c;
+}
+.inner-page-header {
+  background:
+    radial-gradient(ellipse at 90% 30%, #23797460, transparent 52%),
+    linear-gradient(115deg, #0a1828, #112f3d);
+  padding: clamp(36px, 4.7vw, 64px) 5%;
+}
+.inner-header-container {
+  max-width: 1240px;
+}
+.inner-page-header h1 {
+  font-size: clamp(2.3rem, 5vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+}
+.inner-header-intro {
+  color: #d1e3e6;
+}
+.inner-header-accent {
+  height: 3px;
+  background: #94e9d7;
+}
+/* Headings follow the left-aligned editorial layout; description follows heading. */
+main
+  :is(
+    .portfolio-heading,
+    .blog-heading,
+    .team-page-heading,
+    .contact-page-heading,
+    .quote-page-heading,
+    .projects-page-heading,
+    .industries-page-heading,
+    .testimonials-page-heading,
+    .careers-page-heading,
+    .faq-page-heading,
+    .case-studies-heading
+  ) {
+  text-align: left;
+}
+main
+  :is(
+    .portfolio-heading,
+    .blog-heading,
+    .team-page-heading,
+    .contact-page-heading,
+    .quote-page-heading,
+    .projects-page-heading,
+    .industries-page-heading,
+    .testimonials-page-heading,
+    .careers-page-heading,
+    .faq-page-heading,
+    .case-studies-heading
+  )
+  p {
+  text-align: left;
+  margin-inline: 0;
+  max-width: 70ch;
+}
+main
+  :is(
+    .portfolio-heading,
+    .blog-heading,
+    .team-page-heading,
+    .contact-page-heading,
+    .quote-page-heading,
+    .projects-page-heading,
+    .industries-page-heading,
+    .testimonials-page-heading,
+    .careers-page-heading,
+    .faq-page-heading,
+    .case-studies-heading
+  )
+  h2 {
+  text-align: left;
+  margin-inline: 0;
+}
+/* Portfolio: first project gets an editorial preview rather than three identical tiles. */
+@media (min-width: 850px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .portfolio-grid:has(> .portfolio-card:nth-child(3))
+    > .portfolio-card:first-child {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: stretch;
+  }
+  .portfolio-grid:has(> .portfolio-card:nth-child(3))
+    > .portfolio-card:first-child
+    .portfolio-image {
+    height: 100%;
+    min-height: 310px;
+  }
+  .portfolio-grid:has(> .portfolio-card:nth-child(3))
+    > .portfolio-card:first-child
+    .portfolio-image
+    img {
+    height: 100%;
+    object-fit: cover;
+  }
+  .portfolio-grid:has(> .portfolio-card:nth-child(3))
+    > .portfolio-card:first-child
+    .portfolio-card-content {
+    padding: 40px;
+  }
+  .portfolio-grid:has(> .portfolio-card:nth-child(3))
+    > .portfolio-card:first-child
+    h3 {
+    font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+  }
+}
+.portfolio-filter button {
+  border-radius: 8px;
+}
+.portfolio-card-content,
+.blog-card-content {
+  padding: 26px;
+}
+.team-member-cover {
+  background:
+    radial-gradient(ellipse at 80% 20%, #318f8450, transparent 70%), #102d39;
+}
+/* Functional forms and dashboard stay light; dark panels explicitly set readable foregrounds. */
+main :is(.contact-page-info, .quote-page-info, .auth-info-panel) {
+  background:
+    radial-gradient(ellipse at 90% 10%, #1e696970, transparent 65%), #0c2331;
+  border-radius: 18px;
+  color: #fff;
+}
+main :is(.contact-page-info, .quote-page-info, .auth-info-panel) h2 {
+  color: #fff;
+}
+main :is(.contact-page-info, .quote-page-info, .auth-info-panel) p {
+  color: #d1e3e6;
+}
+main :is(.contact-page-form, .quote-page-form, .auth-form-panel) {
+  border-radius: 18px;
+}
+main .form-field input,
+main .form-field textarea,
+main .form-field select {
+  border-color: #bbcccf;
+  border-radius: 9px;
+  min-height: 48px;
+}
+main .form-field textarea {
+  min-height: 120px;
+}
+main .form-field :is(input, textarea, select):focus {
+  outline: 2px solid #116b61;
+  outline-offset: 2px;
+}
+main .btn:not(.ghost) {
+  border-radius: 9px;
+}
+main :is(.admin-content-section, .dashboard-enquiries, .recovery-settings) {
+  border: 1px solid #dce6e7;
+  border-radius: 18px;
+  background: #fff;
+}
+main :is(.admin-stat-card, .dashboard-stat-card, .inquiries-stat-card) {
+  border-top: 3px solid #2f998a;
+  background: white;
+}
+main :is(.admin-stat-count, .dashboard-stat-count, .inquiries-stat-count) {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+}
+main
+  :is(
+    .about-contact,
+    .projects-page-cta,
+    .case-studies-cta,
+    .industries-page-cta,
+    .team-page-cta,
+    .testimonials-page-cta,
+    .dashboard-help
+  )
+  h2 {
+  color: #fff;
+}
+main
+  :is(
+    .about-contact,
+    .projects-page-cta,
+    .case-studies-cta,
+    .industries-page-cta,
+    .team-page-cta,
+    .testimonials-page-cta,
+    .dashboard-help
+  )
+  p {
+  color: #d1e3e6;
+}
+.site-footer {
+  background: #0d202e;
+  border-top: 1px solid #32665f;
+}
+.site-footer .footer-container {
+  max-width: 1240px;
+}
+@media (max-width: 768px) {
+  main:not(.studio-home) {
+    padding-inline: 18px;
+  }
+  .inner-page-header {
+    padding: 34px 20px;
+  }
+}
+/* Admin Dashboard Dark Cards */
+
+.admin-dashboard-page .admin-stats-grid .admin-stat-card {
+  background: linear-gradient(135deg, #0f172a, #123e45) !important;
+  border: 1px solid #28615f !important;
+  border-radius: 20px;
+}
+
+.admin-dashboard-page .admin-stat-card h3 {
+  color: #e2e8f0 !important;
+}
+
+.admin-dashboard-page .admin-stat-card .admin-stat-count {
+  color: #ffffff !important;
+  font-size: 44px;
+}
+
+.admin-dashboard-page .admin-stat-card .admin-stat-icon {
+  background: #99f6e4 !important;
+  color: #134e4a !important;
+}
+
+.admin-dashboard-page .admin-stat-card .admin-stat-link {
+  color: #99f6e4 !important;
+  border-top-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.admin-dashboard-page .admin-stat-card:hover {
+  border-color: #5eead4 !important;
+  box-shadow: 0 12px 30px rgba(15, 118, 110, 0.25);
+}
+/* Fix Portfolio Cards Alignment */
+
+main .portfolio-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 24px;
+  align-items: stretch;
+}
+
+main .portfolio-grid > .portfolio-card {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-column: auto !important;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Equal Image Size */
+
+main .portfolio-grid .portfolio-card .portfolio-image {
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 16 / 10;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+main .portfolio-grid .portfolio-card .portfolio-image img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+
+/* Equal Card Content */
+
+main .portfolio-grid .portfolio-card .portfolio-card-content {
+  padding: 26px !important;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+main .portfolio-grid .portfolio-card h3 {
+  font-size: 23px !important;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+main .portfolio-grid .portfolio-project-link {
+  margin-top: auto;
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+  main .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  main .portfolio-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
