@@ -81,14 +81,15 @@ export default function Home(){
   </div>
 
   <div className="hero-visual">
-    <img
-      src={import.meta.env.BASE_URL + 'hero.svg'}
-      alt="Illustration of a business dashboard"
-      fetchpriority="high"
-      width="600"
-      height="450"
-    />
-  </div>
+  <img
+    className="home-hero-image"
+    src="/hero.webp"
+    alt="Business analytics dashboard on laptop and mobile"
+    fetchpriority="high"
+    width="600"
+    height="450"
+  />
+</div>
 </header>
  <main>
 <section className="home-about" aria-labelledby="about-heading">

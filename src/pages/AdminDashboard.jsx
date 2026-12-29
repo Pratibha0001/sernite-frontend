@@ -35,9 +35,6 @@ export default function AdminDashboard() {
 
   const applications = list('applications')
 
-
-  // Existing inquiry status update logic
-
   const update = (r, status) => {
 
     save(
@@ -52,9 +49,6 @@ export default function AdminDashboard() {
     refresh(v => v + 1)
 
   }
-
-
-  // Dynamic dashboard statistics
 
   const boxes = [
     {

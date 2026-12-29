@@ -224,10 +224,6 @@
 }
 
 
-/* =========================
-   FEEDBACK MESSAGES
-========================= */
-
 .inquiries-feedback {
   font-size: 14px;
   line-height: 1.7;
@@ -275,11 +271,6 @@
 .inquiries-card:hover {
   border-color: #0f766e;
 }
-
-
-/* =========================
-   CLIENT INFORMATION
-========================= */
 
 .inquiries-card-header {
   display: flex;
